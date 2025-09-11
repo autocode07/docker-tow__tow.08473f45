@@ -101,7 +101,6 @@ class Dockerfile(object):
 
         if copy_block:
             copy_block = ["# TOW COPY BLOCK FROM MAPPING FILE START"] +\
-                copy_block +\
                 ["# TOW COPY BLOCK FROM MAPPING FILE END"]
 
         position = len(self.__dockerfile)
