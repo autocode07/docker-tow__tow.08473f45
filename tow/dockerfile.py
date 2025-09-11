@@ -4,7 +4,7 @@ TODO: add comments
 import re
 
 
-class Dockerfile(object):
+class Dockerfile():
 
     def __init__(self, dockerfile_path):
         self.__dockerfile_path = dockerfile_path
