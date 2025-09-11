@@ -137,8 +137,8 @@ class Dockerfile(object):
             if dockerfile_line.startswith("EXPOSE"):
                 position = i
                 break
-        self.__dockerfile = self.__dockerfile[:position] + \
-            ["ENTRYPOINT %s" % cmd] + self.__dockerfile[position:]
+        self.__dockerfile = self.__dockerfile[position:] + self.__dockerfile[:position] + \
+            ["ENTRYPOINT %s" % cmd]
 
     def save(self, dockerfile_path):
         with open(dockerfile_path, "w+") as df:
