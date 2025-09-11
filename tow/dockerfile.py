@@ -72,19 +72,14 @@ class Dockerfile(object):
             is_multiline_envs = False
             for dockerfile_line in self.__dockerfile:
                 env_vars = {}
-                dl = dockerfile_line.strip()
                 if is_multiline_envs:
                     (env_vars, is_multiline_envs) = \
                         self._parse_multiline_envs(dl)
                 elif dl.startswith("ENV"):
-                    # First of all parse single line env variables with
-                    # space separator
-                    env_vars_line = dl[len("ENV"):].strip()
                     if not re.match("^\\w+=", env_vars_line):
                         env_vars = self._parse_spaced_envs(env_vars_line)
                     else:
-                        (env_vars, is_multiline_envs) = \
-                            self._parse_multiline_envs(env_vars_line)
+                        pass
 
                 self.__envs.update(env_vars)
         return self.__envs
