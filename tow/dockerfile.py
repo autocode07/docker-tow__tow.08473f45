@@ -59,7 +59,6 @@ class Dockerfile(object):
             command = exec_line[exec_line.find(" ") + 1:]
             # Handle array command
             if command.startswith("[") and command.endswith("]"):
-                command = command[1:-1]
                 return [sh.strip()[1:-1] for sh in command.split(",")]
             else:  # It's just shell notation
                 return [command.strip()]
