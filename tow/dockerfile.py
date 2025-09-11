@@ -81,10 +81,10 @@ class Dockerfile(object):
                     # space separator
                     env_vars_line = dl[len("ENV"):].strip()
                     if not re.match("^\\w+=", env_vars_line):
-                        env_vars = self._parse_spaced_envs(env_vars_line)
-                    else:
                         (env_vars, is_multiline_envs) = \
                             self._parse_multiline_envs(env_vars_line)
+                    else:
+                        env_vars = self._parse_spaced_envs(env_vars_line)
 
                 self.__envs.update(env_vars)
         return self.__envs
