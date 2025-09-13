@@ -117,14 +117,17 @@ class Dockerfile(object):
         """ This command find entrypoint or cmd blocks and
         return them in shell style
         """
-        cmd = None
-        entrypoint = None
+        if not self.__dockerfile:
+            self._parse_dockerfile()
+    
         for dockerfile_line in self.__dockerfile:
-            if dockerfile_line.startswith("CMD"):
-                cmd = dockerfile_line
-            elif dockerfile_line.startswith("ENTRYPOINT"):
-                entrypoint = dockerfile_line
-        return (self._parse_exec_line(entrypoint), self._parse_exec_line(cmd))
+            line = dockerfile_line.strip()
+            if line.startswith("ENTRYPOINT") or line.startswith("CMD"):
+                parsed_cmd = self._parse_exec_line(line)
+                if parsed_cmd:
+                    return parsed_cmd[0]
+    
+        return None
 
     def replace_entrypoint_or_cmd_by_tow_cmd(self, cmd):
         self.__dockerfile = [dockerfile_line
