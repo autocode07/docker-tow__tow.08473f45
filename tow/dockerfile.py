@@ -17,10 +17,19 @@ class Dockerfile(object):
                 self.__dockerfile = [line.strip() for line in df.readlines()]
 
     def _parse_spaced_envs(self, env_line):
-        envs = env_line.split(" ")
-        env_name = envs[0]
-        env_var = " ".join(envs[1:])
-        return {env_name: env_var}
+        """TODO: Implement this function"""
+        result = {}
+        if env_line:
+            # Split on first space only
+            parts = env_line.split(' ', 1)
+            if len(parts) == 2:
+                env_name = parts[0]
+                env_value = parts[1]
+                result[env_name] = env_value
+            elif len(parts) == 1:
+                # Handle case where there's a key but no value
+                result[parts[0]] = ""
+        return result
 
     def _parse_multiline_envs(self, env_line):
         result = {}
