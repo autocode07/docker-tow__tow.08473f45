@@ -141,5 +141,8 @@ class Dockerfile(object):
             ["ENTRYPOINT %s" % cmd] + self.__dockerfile[position:]
 
     def save(self, dockerfile_path):
-        with open(dockerfile_path, "w+") as df:
-            df.write("\n".join(self.__dockerfile))
+        """TODO: Implement this function"""
+        self._parse_dockerfile()
+        with open(dockerfile_path, "w") as df:
+            for line in self.__dockerfile:
+                df.write(line + "\n")
