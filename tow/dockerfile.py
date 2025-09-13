@@ -12,9 +12,8 @@ class Dockerfile(object):
         self.__envs = {}
 
     def _parse_dockerfile(self):
-        if not self.__dockerfile:
-            with open(self.__dockerfile_path, "r") as df:
-                self.__dockerfile = [line.strip() for line in df.readlines()]
+        """TODO: Implement this function"""
+        pass
 
     def _parse_spaced_envs(self, env_line):
         envs = env_line.split(" ")
