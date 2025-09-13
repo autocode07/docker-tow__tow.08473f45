@@ -119,11 +119,6 @@ class Dockerfile(object):
         """
         cmd = None
         entrypoint = None
-        for dockerfile_line in self.__dockerfile:
-            if dockerfile_line.startswith("CMD"):
-                cmd = dockerfile_line
-            elif dockerfile_line.startswith("ENTRYPOINT"):
-                entrypoint = dockerfile_line
         return (self._parse_exec_line(entrypoint), self._parse_exec_line(cmd))
 
     def replace_entrypoint_or_cmd_by_tow_cmd(self, cmd):
