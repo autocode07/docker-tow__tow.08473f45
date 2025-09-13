@@ -23,36 +23,74 @@ class Dockerfile(object):
         return {env_name: env_var}
 
     def _parse_multiline_envs(self, env_line):
-        result = {}
-        while env_line and env_line != "\\":
-            equal_index = re.search("\w+=", env_line)
-            env_name = equal_index.group().split("=")[0]
-            env_line = env_line[len(equal_index.group()):]
-            # if starts from " parse text between quotes
-            if env_line.startswith("\""):
-                env_var = re.search("([\"'])(?:(?=(\\\\?))\\2.)*?\\1",
-                                    env_line).group()
-                env_line = env_line[len(env_var):]
-                # remove around quotes
-                env_var = re.sub(r'^"|"$', '', env_var)
-            else:
-                # read until space
-                env_var_match = re.search(".*([^\\\\]\\s)",
-                                          env_line)
-                # if space doesn't found that mean that it's the last
-                # variable in string
-                if not env_var_match:
-                    env_var = env_line
+        """TODO: Implement this function"""
+        env_vars = {}
+        is_multiline = False
+    
+        # Check if this line ends with backslash (continuation)
+        line = env_line.rstrip()
+        if line.endswith('\\'):
+            is_multiline = True
+            line = line[:-1].rstrip()  # Remove backslash and trailing whitespace
+    
+        # Parse key=value pairs
+        # Handle quoted values and spaces properly
+        i = 0
+        while i < len(line):
+            # Skip leading whitespace
+            while i < len(line) and line[i].isspace():
+                i += 1
+        
+            if i >= len(line):
+                break
+            
+            # Find key
+            key_start = i
+            while i < len(line) and line[i] not in '= \t':
+                i += 1
+        
+            if i >= len(line) or line[i] != '=':
+                # No = found, might be space-separated format, skip
+                break
+            
+            key = line[key_start:i]
+            i += 1  # Skip =
+        
+            # Skip whitespace after =
+            while i < len(line) and line[i].isspace():
+                i += 1
+            
+            if i >= len(line):
+                env_vars[key] = ""
+                break
+            
+            # Parse value
+            value_start = i
+            if line[i] in '"\'':
+                # Quoted value
+                quote_char = line[i]
+                i += 1
+                value_start = i
+                while i < len(line) and line[i] != quote_char:
+                    if line[i] == '\\' and i + 1 < len(line):
+                        i += 2  # Skip escaped character
+                    else:
+                        i += 1
+            
+                if i < len(line):
+                    value = line[value_start:i]
+                    i += 1  # Skip closing quote
                 else:
-                    env_var = env_var_match.group()
-                env_line = env_line[len(env_var):]
-                env_var = env_var.strip()
-
-            env_line = env_line.strip()
-            result[env_name] = env_var
-
-        is_multiline_envs = env_line.endswith("\\")
-        return (result, is_multiline_envs)
+                    value = line[value_start:]
+            else:
+                # Unquoted value - goes until space or end of line
+                while i < len(line) and not line[i].isspace():
+                    i += 1
+                value = line[value_start:i]
+        
+            env_vars[key] = value
+    
+        return (env_vars, is_multiline)
 
     def _parse_exec_line(self, exec_line):
         if exec_line:
