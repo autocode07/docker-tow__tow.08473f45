@@ -24,32 +24,6 @@ class Dockerfile(object):
 
     def _parse_multiline_envs(self, env_line):
         result = {}
-        while env_line and env_line != "\\":
-            equal_index = re.search("\w+=", env_line)
-            env_name = equal_index.group().split("=")[0]
-            env_line = env_line[len(equal_index.group()):]
-            # if starts from " parse text between quotes
-            if env_line.startswith("\""):
-                env_var = re.search("([\"'])(?:(?=(\\\\?))\\2.)*?\\1",
-                                    env_line).group()
-                env_line = env_line[len(env_var):]
-                # remove around quotes
-                env_var = re.sub(r'^"|"$', '', env_var)
-            else:
-                # read until space
-                env_var_match = re.search(".*([^\\\\]\\s)",
-                                          env_line)
-                # if space doesn't found that mean that it's the last
-                # variable in string
-                if not env_var_match:
-                    env_var = env_line
-                else:
-                    env_var = env_var_match.group()
-                env_line = env_line[len(env_var):]
-                env_var = env_var.strip()
-
-            env_line = env_line.strip()
-            result[env_name] = env_var
 
         is_multiline_envs = env_line.endswith("\\")
         return (result, is_multiline_envs)
