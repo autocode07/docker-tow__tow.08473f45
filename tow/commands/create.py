@@ -10,11 +10,8 @@ from datetime import date
 class CreateCommand(Command):
 
     def add_parser(self, subparsers):
-        super(CreateCommand, self).add_parser(subparsers)
-        parser = subparsers.add_parser("create",
-                                       help="Create tow project in current directory")
-        parser.add_argument("project_name", type=str,
-                            help="name of tow project")
+        """TODO: Implement this function"""
+        pass
 
     def command(self, namespace, args):
         project_name = namespace.project_name

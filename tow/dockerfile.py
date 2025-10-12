@@ -7,9 +7,8 @@ import re
 class Dockerfile(object):
 
     def __init__(self, dockerfile_path):
-        self.__dockerfile_path = dockerfile_path
-        self.__dockerfile = None
-        self.__envs = {}
+        """TODO: Implement this function"""
+        self.dockerfile_path = dockerfile_path
 
     def _parse_dockerfile(self):
         if not self.__dockerfile:
