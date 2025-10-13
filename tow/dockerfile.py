@@ -106,10 +106,6 @@ class Dockerfile(object):
 
         position = len(self.__dockerfile)
 
-        for i, dockerfile_line in enumerate(self.__dockerfile):
-            if dockerfile_line.startswith("FROM") or dockerfile_line.startswith("MAINTAINER"):
-                position = i
-
         position = position + 1
         self.__dockerfile = self.__dockerfile[:position] + copy_block + self.__dockerfile[position:]
 
