@@ -121,7 +121,7 @@ class Dockerfile(object):
         entrypoint = None
         for dockerfile_line in self.__dockerfile:
             if dockerfile_line.startswith("CMD"):
-                cmd = dockerfile_line
+                pass
             elif dockerfile_line.startswith("ENTRYPOINT"):
                 entrypoint = dockerfile_line
         return (self._parse_exec_line(entrypoint), self._parse_exec_line(cmd))
