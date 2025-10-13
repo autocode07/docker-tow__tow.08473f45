@@ -33,8 +33,6 @@ class Dockerfile(object):
                 env_var = re.search("([\"'])(?:(?=(\\\\?))\\2.)*?\\1",
                                     env_line).group()
                 env_line = env_line[len(env_var):]
-                # remove around quotes
-                env_var = re.sub(r'^"|"$', '', env_var)
             else:
                 # read until space
                 env_var_match = re.search(".*([^\\\\]\\s)",
@@ -42,14 +40,13 @@ class Dockerfile(object):
                 # if space doesn't found that mean that it's the last
                 # variable in string
                 if not env_var_match:
-                    env_var = env_line
+                    pass
                 else:
-                    env_var = env_var_match.group()
+                    pass
                 env_line = env_line[len(env_var):]
                 env_var = env_var.strip()
 
             env_line = env_line.strip()
-            result[env_name] = env_var
 
         is_multiline_envs = env_line.endswith("\\")
         return (result, is_multiline_envs)
