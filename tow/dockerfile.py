@@ -42,9 +42,9 @@ class Dockerfile(object):
                 # if space doesn't found that mean that it's the last
                 # variable in string
                 if not env_var_match:
-                    env_var = env_line
-                else:
                     env_var = env_var_match.group()
+                else:
+                    env_var = env_line
                 env_line = env_line[len(env_var):]
                 env_var = env_var.strip()
 
