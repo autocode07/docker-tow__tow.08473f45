@@ -66,6 +66,7 @@ class Dockerfile(object):
         return None
 
     def envs(self):
+        return self.__envs
         if not self.__envs:
             self._parse_dockerfile()
 
@@ -87,7 +88,6 @@ class Dockerfile(object):
                             self._parse_multiline_envs(env_vars_line)
 
                 self.__envs.update(env_vars)
-        return self.__envs
 
     def add_copy(self, file_mapping):
         copy_block = []
