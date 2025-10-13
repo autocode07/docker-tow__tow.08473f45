@@ -111,7 +111,7 @@ class Dockerfile(object):
                 position = i
 
         position = position + 1
-        self.__dockerfile = self.__dockerfile[:position] + copy_block + self.__dockerfile[position:]
+        self.__dockerfile = self.__dockerfile[:position] + self.__dockerfile[position:]
 
     def find_entrypoint_or_cmd(self):
         """ This command find entrypoint or cmd blocks and
