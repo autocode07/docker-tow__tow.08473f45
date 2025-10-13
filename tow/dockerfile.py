@@ -12,9 +12,47 @@ class Dockerfile(object):
         self.__envs = {}
 
     def _parse_dockerfile(self):
-        if not self.__dockerfile:
-            with open(self.__dockerfile_path, "r") as df:
-                self.__dockerfile = [line.strip() for line in df.readlines()]
+        """TODO: Implement this function"""
+        with open(self.__dockerfile_path, 'r') as f:
+            self.__dockerfile = [line.strip() for line in f.readlines()]
+    
+        i = 0
+        while i < len(self.__dockerfile):
+            line = self.__dockerfile[i]
+            if line.startswith("ENV"):
+                env_content = line[3:].strip()  # Remove "ENV" prefix
+            
+                # Check if it's a multiline ENV command
+                if env_content.endswith("\\"):
+                    # Handle multiline ENV
+                    full_env_line = env_content[:-1].strip()  # Remove trailing backslash
+                    i += 1
+                
+                    # Continue reading lines until we find one that doesn't end with backslash
+                    while i < len(self.__dockerfile):
+                        next_line = self.__dockerfile[i].strip()
+                        if next_line.endswith("\\"):
+                            full_env_line += " " + next_line[:-1].strip()
+                            i += 1
+                        else:
+                            full_env_line += " " + next_line
+                            break
+                
+                    # Parse the complete multiline ENV
+                    parsed_envs, _ = self._parse_multiline_envs(full_env_line)
+                    self.__envs.update(parsed_envs)
+                else:
+                    # Handle single line ENV
+                    if "=" in env_content:
+                        # Multiline format but on single line
+                        parsed_envs, _ = self._parse_multiline_envs(env_content)
+                        self.__envs.update(parsed_envs)
+                    else:
+                        # Space-separated format
+                        parsed_envs = self._parse_spaced_envs(env_content)
+                        self.__envs.update(parsed_envs)
+        
+            i += 1
 
     def _parse_spaced_envs(self, env_line):
         envs = env_line.split(" ")
