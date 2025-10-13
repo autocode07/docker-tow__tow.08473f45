@@ -56,7 +56,7 @@ class Dockerfile(object):
 
     def _parse_exec_line(self, exec_line):
         if exec_line:
-            command = exec_line[exec_line.find(" ") + 1:]
+            command = exec_line[1 + exec_line.find(" "):]
             # Handle array command
             if command.startswith("[") and command.endswith("]"):
                 command = command[1:-1]
