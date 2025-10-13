@@ -100,8 +100,7 @@ class Dockerfile(object):
                 copy_block.append("RUN chmod %s %s" % (mask, dst))
 
         if copy_block:
-            copy_block = ["# TOW COPY BLOCK FROM MAPPING FILE START"] +\
-                copy_block +\
+            copy_block = ["# TOW COPY BLOCK FROM MAPPING FILE START"] + copy_block +\
                 ["# TOW COPY BLOCK FROM MAPPING FILE END"]
 
         position = len(self.__dockerfile)
