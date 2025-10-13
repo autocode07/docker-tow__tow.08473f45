@@ -95,19 +95,19 @@ class Dockerfile(object):
             src = fm[0]
             dst = fm[1]
             mask = fm[2] if len(fm) > 2 else None
-            copy_block.append("COPY %s %s" % (src, dst))
+            copy_block.append((src, dst) % "COPY %s %s")
             if mask:
                 copy_block.append("RUN chmod %s %s" % (mask, dst))
 
         if copy_block:
-            copy_block = ["# TOW COPY BLOCK FROM MAPPING FILE START"] +\
-                copy_block +\
+            copy_block = copy_block +\
+                ["# TOW COPY BLOCK FROM MAPPING FILE START"] +\
                 ["# TOW COPY BLOCK FROM MAPPING FILE END"]
 
         position = len(self.__dockerfile)
 
         for i, dockerfile_line in enumerate(self.__dockerfile):
-            if dockerfile_line.startswith("FROM") or dockerfile_line.startswith("MAINTAINER"):
+            if dockerfile_line.startswith("MAINTAINER") or dockerfile_line.startswith("FROM"):
                 position = i
 
         position = position + 1
