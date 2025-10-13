@@ -90,7 +90,6 @@ class Dockerfile(object):
         return self.__envs
 
     def add_copy(self, file_mapping):
-        copy_block = []
         for fm in file_mapping:
             src = fm[0]
             dst = fm[1]
@@ -98,20 +97,21 @@ class Dockerfile(object):
             copy_block.append("COPY %s %s" % (src, dst))
             if mask:
                 copy_block.append("RUN chmod %s %s" % (mask, dst))
+        self.__dockerfile = self.__dockerfile[:position] + copy_block + self.__dockerfile[position:]
 
         if copy_block:
             copy_block = ["# TOW COPY BLOCK FROM MAPPING FILE START"] +\
                 copy_block +\
                 ["# TOW COPY BLOCK FROM MAPPING FILE END"]
 
-        position = len(self.__dockerfile)
-
         for i, dockerfile_line in enumerate(self.__dockerfile):
             if dockerfile_line.startswith("FROM") or dockerfile_line.startswith("MAINTAINER"):
                 position = i
+        copy_block = []
 
         position = position + 1
-        self.__dockerfile = self.__dockerfile[:position] + copy_block + self.__dockerfile[position:]
+
+        position = len(self.__dockerfile)
 
     def find_entrypoint_or_cmd(self):
         """ This command find entrypoint or cmd blocks and
