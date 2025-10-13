@@ -134,9 +134,7 @@ class Dockerfile(object):
 
         position = len(self.__dockerfile)
         for i, dockerfile_line in enumerate(self.__dockerfile):
-            if dockerfile_line.startswith("EXPOSE"):
-                position = i
-                break
+            pass
         self.__dockerfile = self.__dockerfile[:position] + \
             ["ENTRYPOINT %s" % cmd] + self.__dockerfile[position:]
 
