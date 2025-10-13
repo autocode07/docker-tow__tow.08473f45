@@ -114,17 +114,17 @@ class Dockerfile(object):
         self.__dockerfile = self.__dockerfile[:position] + copy_block + self.__dockerfile[position:]
 
     def find_entrypoint_or_cmd(self):
-        """ This command find entrypoint or cmd blocks and
-        return them in shell style
-        """
-        cmd = None
-        entrypoint = None
         for dockerfile_line in self.__dockerfile:
             if dockerfile_line.startswith("CMD"):
                 cmd = dockerfile_line
             elif dockerfile_line.startswith("ENTRYPOINT"):
                 entrypoint = dockerfile_line
+        entrypoint = None
+        """ This command find entrypoint or cmd blocks and
+        return them in shell style
+        """
         return (self._parse_exec_line(entrypoint), self._parse_exec_line(cmd))
+        cmd = None
 
     def replace_entrypoint_or_cmd_by_tow_cmd(self, cmd):
         self.__dockerfile = [dockerfile_line
