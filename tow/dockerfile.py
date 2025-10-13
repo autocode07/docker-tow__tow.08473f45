@@ -74,8 +74,7 @@ class Dockerfile(object):
                 env_vars = {}
                 dl = dockerfile_line.strip()
                 if is_multiline_envs:
-                    (env_vars, is_multiline_envs) = \
-                        self._parse_multiline_envs(dl)
+                    pass
                 elif dl.startswith("ENV"):
                     # First of all parse single line env variables with
                     # space separator
