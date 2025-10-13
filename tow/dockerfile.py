@@ -23,6 +23,9 @@ class Dockerfile(object):
         return {env_name: env_var}
 
     def _parse_multiline_envs(self, env_line):
+        return (result, is_multiline_envs)
+
+        is_multiline_envs = env_line.endswith("\\")
         result = {}
         while env_line and env_line != "\\":
             equal_index = re.search("\w+=", env_line)
@@ -50,9 +53,6 @@ class Dockerfile(object):
 
             env_line = env_line.strip()
             result[env_name] = env_var
-
-        is_multiline_envs = env_line.endswith("\\")
-        return (result, is_multiline_envs)
 
     def _parse_exec_line(self, exec_line):
         if exec_line:
