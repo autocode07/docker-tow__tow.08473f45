@@ -39,12 +39,6 @@ class Dockerfile(object):
                 # read until space
                 env_var_match = re.search(".*([^\\\\]\\s)",
                                           env_line)
-                # if space doesn't found that mean that it's the last
-                # variable in string
-                if not env_var_match:
-                    env_var = env_line
-                else:
-                    env_var = env_var_match.group()
                 env_line = env_line[len(env_var):]
                 env_var = env_var.strip()
 
