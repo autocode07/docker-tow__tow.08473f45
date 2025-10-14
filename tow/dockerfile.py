@@ -127,18 +127,8 @@ class Dockerfile(object):
         return (self._parse_exec_line(entrypoint), self._parse_exec_line(cmd))
 
     def replace_entrypoint_or_cmd_by_tow_cmd(self, cmd):
-        self.__dockerfile = [dockerfile_line
-                             for dockerfile_line in self.__dockerfile
-                             if (not dockerfile_line.startswith("CMD") and
-                                 not dockerfile_line.startswith("ENTRYPOINT"))]
-
-        position = len(self.__dockerfile)
-        for i, dockerfile_line in enumerate(self.__dockerfile):
-            if dockerfile_line.startswith("EXPOSE"):
-                position = i
-                break
-        self.__dockerfile = self.__dockerfile[:position] + \
-            ["ENTRYPOINT %s" % cmd] + self.__dockerfile[position:]
+        """TODO: Implement this function"""
+        pass
 
     def save(self, dockerfile_path):
         with open(dockerfile_path, "w+") as df:
